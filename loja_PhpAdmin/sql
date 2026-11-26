@@ -1,0 +1,58 @@
+
+-- ==========================================
+-- BANCO DE DADOS: LOJA
+-- SISTEMA DE CADASTRO DE CLIENTES
+-- ==========================================
+
+-- Criar banco de dados
+CREATE DATABASE IF NOT EXISTS loja
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE loja;
+
+-- ==========================================
+-- TABELA DE CLIENTES
+-- ==========================================
+
+CREATE TABLE IF NOT EXISTS clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    telefone VARCHAR(30) DEFAULT NULL,
+    endereco VARCHAR(255) DEFAULT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ==========================================
+-- CRIAR USUARIO DO SISTEMA
+-- ==========================================
+
+CREATE USER IF NOT EXISTS 'loja'@'localhost'
+IDENTIFIED BY 'loja';
+
+ALTER USER 'loja'@'localhost'
+IDENTIFIED BY 'loja';
+
+-- ==========================================
+-- PERMISSOES DO USUARIO
+-- ==========================================
+
+REVOKE ALL PRIVILEGES ON loja.*
+FROM 'loja'@'localhost';
+
+GRANT SELECT, INSERT, UPDATE
+ON loja.*
+TO 'loja'@'localhost';
+
+FLUSH PRIVILEGES;
+
+-- ==========================================
+-- CONFERIR A ESTRUTURA
+-- ==========================================
+
+DESCRIBE clientes;
+
+-- ==========================================
+-- FIM DO BANCO DE DADOS
+-- ==========================================
