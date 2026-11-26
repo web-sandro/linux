@@ -8,3 +8,7 @@ browser
 http://localhost/loja
 
 
+bash
+code /var/www/html/loja_PhpAdmin
+
+http://localhost/loja_PhpAdmin
